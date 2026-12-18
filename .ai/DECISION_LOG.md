@@ -472,3 +472,28 @@ The Skills Router Decision Matrix (~1,200–1,500 tokens) was being injected inl
 Touched `pxos/cli.py` (ADDONS dict, cmd_init, install_addon, p_init parser), `templates/addons/skills/` (2 new canonical files), `pxos/templates/addons/skills/` (package mirror), `tests/test_skills_addon.py` (7 new tests), `README.md`, `CHANGELOG.md`, and bumped framework version to `2.8.0`. Sanitized `~/.gemini/GEMINI.md`, `~/.gemini/config/GEMINI.md`, and `~/.claude/CLAUDE.md` to remove duplicate inline blocks.
 
 **Status:** Active
+
+
+---
+
+## 2026-12-18 — Optional Hierarchical Swarm as Modular Addon (unreleased)
+
+**Decision:**
+Ship the hierarchical swarm pattern (coordinator / front-lead / builder / reviewer) as an opt-in addon (`pxos add hierarchy`) with generic role names and recommendation-only rules, for testing. No version bump, tag or release.
+
+**Context:**
+A hierarchy with a front-lead per active front, short packages (card + criterion + evidence) and a DONE/BLOCKED/ESCALATE return protocol is being tested in a real project. The maintainer wants it available as an optional PXOS plugin that casual users never see, with nothing specific to any one team or product. Source of the pattern: that project's `.ai/team/GESTORES.md` (no separate saved research was found; see the PR).
+
+**Options considered:**
+- Option A — Extend the `maestri` addon: Rejected. It would force the pattern on every Maestri user and mix tooling with an organisational pattern.
+- Option B — Put it in core rules: Rejected. Core must stay governance-only and opt-out-free for casual users.
+- **Option C (Chosen)** — Separate addon, same pattern as `evidence`, `maestri` and `skills`: opt-in, idempotent, non-destructive, isolated IDE rule block, absent from `init --full`.
+
+**Tradeoffs accepted:**
+- Recommendation-only: nothing prevents a team from skipping the protocol. Hard enforcement is left to project-level tooling.
+- Overlaps conceptually with the Maestri swarm protocol; the hierarchy addon adds no tooling dependency and does not modify it.
+
+**Impact:**
+Touched `pxos/cli.py` (ADDONS dict, install_addon, cmd_init, init parser), `templates/addons/hierarchy/` and its package mirror, `tests/test_hierarchy_addon.py`, `README.md`, `CHANGELOG.md`.
+
+**Status:** Experimental
