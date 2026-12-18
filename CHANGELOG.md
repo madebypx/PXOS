@@ -5,6 +5,16 @@ All notable changes to the **PXOS** framework are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Hierarchical Swarm Addon (`pxos add hierarchy`, optional, experimental):** generic roles (coordinator / front-lead / builder / reviewer, optional messenger), front package template (`.ai/hierarchy/FRONT_PACKAGE.md`), return protocol (`DONE:` / `BLOCKED:` / `ESCALATE:`, `.ai/hierarchy/RETURN_PROTOCOL.md`) and hierarchy description (`.ai/hierarchy/HIERARCHY.md`), plus an editor rule block (`<!-- pxos:hierarchy:start -->`). Added `hierarchy` to `pxos add` and `--hierarchy` to `pxos init`.
+  - Recommendations only: no gate, no enforcement.
+  - Opt-in only: not part of `pxos init --full`; `tests/test_hierarchy_addon.py` proves a workspace that never opts in gets no hierarchy files or text, and that core rules do not mention it.
+  - No version bump and no release: pending maintainer review.
+
+---
+
 ## [2.8.0] - 2026-10-17
 
 ### Added

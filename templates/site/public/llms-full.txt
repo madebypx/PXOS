@@ -345,6 +345,17 @@ pxos add skills
 pxos init --skills
 ```
 
+#### Hierarchical Swarm Addon (`pxos add hierarchy`) — optional, experimental
+Opt-in coordination pattern for work that splits into 2+ independent fronts: **coordinator → front-lead → builder → reviewer**. Adds a short front package template (card + criterion + evidence), a `DONE:` / `BLOCKED:` / `ESCALATE:` return protocol and a one-page description under `.ai/hierarchy/`. Recommendations only: nothing is enforced, and workspaces that do not opt in get no files and no rule text:
+
+```bash
+# Add to existing workspace
+pxos add hierarchy
+
+# Or initialize PXOS with the hierarchy addon enabled
+pxos init --hierarchy
+```
+
 ### Safe Upgrade for Existing Projects
 
 To upgrade an existing project to **PXOS v2.8.0** without touching your project context, active specs, or decision logs:

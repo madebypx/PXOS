@@ -115,6 +115,15 @@ ADDONS = {
         ],
         "rules": "templates/addons/skills/rules/skills_router.md",
     },
+    "hierarchy": {
+        "title": "Hierarchical Swarm (coordinator / front-lead / builder / reviewer) Addon",
+        "files": [
+            ("templates/addons/hierarchy/.ai/hierarchy/HIERARCHY.md", Path(".ai/hierarchy/HIERARCHY.md")),
+            ("templates/addons/hierarchy/.ai/hierarchy/FRONT_PACKAGE.md", Path(".ai/hierarchy/FRONT_PACKAGE.md")),
+            ("templates/addons/hierarchy/.ai/hierarchy/RETURN_PROTOCOL.md", Path(".ai/hierarchy/RETURN_PROTOCOL.md")),
+        ],
+        "rules": "templates/addons/hierarchy/rules/hierarchy.md",
+    },
 }
 
 
@@ -261,6 +270,11 @@ def install_addon(addon_key: str, force: bool = False, ide: str = None, global_m
         print(f"  1. Review cognitive skill routing matrix in {BOLD}.ai/skills/SKILLS_ROUTER.md{RESET}.")
         print(f"  2. Follow the Just-in-Time activation protocol to eliminate context and token waste.")
         print(f"  3. Configure your editor rules (e.g. {BOLD}.cursor/rules/pxos-skills.mdc{RESET}) for automatic skill guidance.\n")
+    elif addon_key == "hierarchy":
+        print("  Next steps:")
+        print(f"  1. Read {BOLD}.ai/hierarchy/HIERARCHY.md{RESET}; use it only when work splits into 2+ independent fronts.")
+        print(f"  2. Hand each front-lead a package from {BOLD}.ai/hierarchy/FRONT_PACKAGE.md{RESET}.")
+        print(f"  3. Report with DONE / BLOCKED / ESCALATE ({BOLD}.ai/hierarchy/RETURN_PROTOCOL.md{RESET}). Recommendations only; nothing is enforced.\n")
 
 
 def configure_ide_rules(ide: str, global_mode: bool = False):
@@ -352,6 +366,9 @@ def cmd_init(args):
 
     if getattr(args, "skills", False):
         install_addon("skills", force=False, ide=ide, global_mode=args.global_mode)
+
+    if getattr(args, "hierarchy", False):
+        install_addon("hierarchy", force=False, ide=ide, global_mode=args.global_mode)
 
     print(f"\n{BOLD}{GREEN}PXOS v{VERSION} installed successfully.{RESET}\n")
     print("  Next steps:")
@@ -467,6 +484,7 @@ def main():
     p_init.add_argument("--evidence", action="store_true", help="Install scientific evidence-first research addon")
     p_init.add_argument("--maestri", action="store_true", help="Install Maestri spatial canvas and multi-agent swarm addon")
     p_init.add_argument("--skills", action="store_true", help="Install cognitive skills router and just-in-time activation addon")
+    p_init.add_argument("--hierarchy", action="store_true", help="Install optional hierarchical swarm addon (coordinator / front-lead / builder / reviewer)")
     p_init.add_argument("--ide", type=str, choices=["cursor", "windsurf", "claude", "gemini", "copilot"], help="Configure IDE rules")
     p_init.add_argument("--global", dest="global_mode", action="store_true", help="Install IDE rules globally to home directory")
     p_init.set_defaults(func=cmd_init)
