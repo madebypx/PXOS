@@ -26,3 +26,9 @@ When building frontend components with PXOS:
 1. Copy or adapt one of these templates.
 2. Ensure every state is rendered and styled.
 3. Run `/audit` or `pxos benchmark --verify-ui` to earn +10 adherence points for Tier A verification.
+
+---
+
+## Fitts Target Rule
+
+Every screen built from these templates also follows the Fitts target rule in docs/UI_5_STATES.md §7: primary action big and close to the end of the flow; destructive action smaller, farther, never glued to a constant-use button; minimum touch target 44×44 px (36×36 px desktop icon), ≥ 8 px between targets. Audit with the Fitts checklist next to the 5-state matrix.

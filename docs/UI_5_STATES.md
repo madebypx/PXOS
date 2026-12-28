@@ -244,3 +244,36 @@ The PXOS empirical benchmark engine (`scripts/pxos-benchmark.py`) awards adheren
   - `ui_components_touched` is marked `true`.
   - An additional **+10 adherence points** (`ui_5_states_verified`) is awarded towards repository qualification (capped at 100 points max).
   - Benchmark reports with 5/5 UI states qualify for Tier A rigor with highest UX confidence.
+
+---
+
+## 7. Fitts's Law — Target Size & Distance Rule
+
+Size and distance decide how fast and how reliably a target is hit: the hand moves quickly, then makes small corrections; a smaller or farther target demands more corrections. PXOS applies this as a mandatory design rule for every screen, alongside the 5 states above.
+
+### The rule
+
+1. **Primary action: big and close.** The main action of a screen or flow is the largest target on it and sits near the end of the flow — right below the last field, next to the content it acts on, where the eye and hand already are. Doubling size does not double speed; enlarge with intent, not excess.
+2. **Destructive action: smaller and farther.** Delete, cancel, discard, remove-account and similar high-risk actions are visually smaller, placed away from the primary action, and always behind the `destructive_action_guard` (confirmation or undo).
+3. **Never glued to a constant-use button.** A high-risk button is never adjacent to a button used all the time (view, edit, save, duplicate, move). Separate it with spacing, a divider, or a menu — a slip of a few pixels must not turn "edit" into "delete".
+4. **Minimum touch target.** Every interactive target is at least **44×44 px** on touch layouts and at least **36×36 px** for icon buttons on desktop pointers, with at least **8 px** of clear space between adjacent targets. A smaller visual glyph is fine only if the hit area still meets the minimum.
+5. **Edges are free accuracy.** Corners and screen edges stop the cursor, so a primary action anchored to an edge is easier to hit — but the full target, including its last pixel row, must respond. A dead pixel at the edge is a defect.
+
+### Fitts audit checklist
+
+When running `/audit` on a frontend component or page, evaluate and document this checklist next to the 5-state matrix:
+
+```markdown
+### Fitts Target Audit
+
+| Check | Status | Evidence / Implementation Details | Verified |
+|---|---|---|:---:|
+| `primary_big_close` | PASS | "Approve" is the largest button, directly under the step content | [x] |
+| `destructive_small_far` | PASS | "Delete" is a small ghost button at the card footer, behind confirmation | [x] |
+| `destructive_not_adjacent` | PASS | Delete is separated from Edit/View by a divider and 16 px gap | [x] |
+| `min_touch_target` | PASS | All targets ≥ 44×44 px touch / ≥ 36×36 px desktop icon, ≥ 8 px apart | [x] |
+```
+
+A screen fails the Fitts audit if any check fails — most commonly a destructive action the same size as, and glued to, an everyday action. Fix by resizing and moving targets, never by removing the destructive control: a broken or dangerous control is fixed by making it work safely, not by hiding it.
+
+> Reference: Fitts's Law as summarized in the PX Knowledge base (`design/lei-de-fitts-designdifferently.md`), from @designdifferently.co's 25 UX laws series.
